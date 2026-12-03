@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mica Brand</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: white;
+    }
+
+    #adminModal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      align-items: center;
+      justify-content: center;
+    }
+
+    #adminModal.ativo {
+      display: flex;
+    }
+
+    .painel {
+      width: min(90%, 340px);
+      padding: 24px;
+      border-radius: 12px;
+      background: #222;
+    }
+
+    input,
+    button {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+    }
+
+    #areaAdmin {
+      display: none;
+      min-height: 100vh;
+      padding: 30px;
+    }
+
+    .erro {
+      color: #ff7777;
+    }
+  </style>
+</head>
+<body>
+  <main id="site">
+    <h1>Mica Brand</h1>
+  </main>
+
+  <div id="adminModal">
+    <div class="painel">
+      <h2>Acesso administrativo</h2>
+      <input id="senha" type="password" placeholder="Digite a senha">
+      <button id="entrar" type="button">Entrar</button>
+      <p id="mensagem"></p>
+    </div>
+  </div>
+
+  <main id="areaAdmin">
+    <h1>Painel administrativo</h1>
+    <p>Acesso autorizado.</p>
+  </main>
+
+  <script>
+    const SENHA = "BENTO6790";
+    const modal = document.getElementById("adminModal");
+    const campoSenha = document.getElementById("senha");
+    const mensagem = document.getElementById("mensagem");
+
+    let digitando = "";
+
+    document.addEventListener("keydown", (evento) => {
+      if (evento.ctrlKey || evento.metaKey || evento.altKey) return;
+
+      digitando += evento.key;
+
+      if (digitando.endsWith("#admin")) {
+        digitando = "";
+        modal.classList.add("ativo");
+        campoSenha.value = "";
+        mensagem.textContent = "";
+        campoSenha.focus();
+      }
+
+      if (digitando.length > 20) {
+        digitando = digitando.slice(-20);
+      }
+    });
+
+    function acessar() {
+      if (campoSenha.value === SENHA) {
+        modal.classList.remove("ativo");
+        document.getElementById("site").style.display = "none";
+        document.getElementById("areaAdmin").style.display = "block";
+      } else {
+        mensagem.textContent = "Senha incorreta.";
+        mensagem.className = "erro";
+        campoSenha.value = "";
+        campoSenha.focus();
+      }
+    }
+
+    document.getElementById("entrar").addEventListener("click", acessar);
+
+    campoSenha.addEventListener("keydown", (evento) => {
+      if (evento.key === "Enter") acessar();
+    });
+  </script>
+</body>
+</html>
